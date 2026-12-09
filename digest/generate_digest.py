@@ -659,7 +659,7 @@ def main():
     parser.add_argument('--dry-run', action='store_true',
                        help='Show what would be sent without sending')
     parser.add_argument('--stallion', type=str,
-                       default=os.environ.get('DEFAULT_STALLION', 'McKinzie'),
+                       default=os.environ.get('DEFAULT_STALLION', 'Olympiad'),
                        help='Stallion name to generate digest for')
     parser.add_argument('--news-days', type=int, default=2,
                        help='Include headline news from the last N days (default 2)')

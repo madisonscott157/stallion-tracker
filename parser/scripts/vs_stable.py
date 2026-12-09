@@ -10,6 +10,7 @@ Usage (run from anywhere; loads .env from the repo root):
     python3 parser/scripts/vs_stable.py search "Horse Name"
     python3 parser/scripts/vs_stable.py add "Horse Name" <yob> "(YY Sire - Dam)"
     python3 parser/scripts/vs_stable.py verify "Horse Name"
+    python3 parser/scripts/vs_stable.py remove-sire "Sire" [--dry-run]
     python3 parser/scripts/vs_stable.py dump <url> [tag]
 
 Requires in .env: EQUIBASE_PASSWORD (and optionally EQUIBASE_USER —
@@ -190,6 +191,66 @@ def verify(d, name):
     return bool(found)
 
 
+def roster(d):
+    """Reload the roster -> [(vs_id, display_name, comment)] for every row."""
+    ensure_logged_in(d)
+    html = d.page_source
+    i = html.find('id="updateDeleteTable"')
+    table = html[i:html.find("</table>", i)]
+    out = []
+    for block in table.split("<tr data-horse=")[1:]:
+        vid = re.search(r'name="delete" value="([^"]+)"', block)
+        name = re.search(r"<a [^>]*>([^<]*)</a>", block)
+        comment = re.search(r'name="updateComment[^"]*"[^>]*?value="([^"]*)"', block)
+        if vid:
+            out.append((vid.group(1), name.group(1).strip() if name else "",
+                        comment.group(1) if comment else ""))
+    m = re.search(r'roster-count">([^<]*)', html)
+    print("roster:", m.group(1) if m else "?", f"({len(out)} rows parsed)")
+    return out
+
+
+def remove_sire(d, sire, dry_run=False):
+    """Delete every roster horse whose comment names `sire` (e.g. "(22 Sire - Dam)")."""
+    pat = re.compile(r"\(\s*(?:\d{2}|\d{4})?\s*" + re.escape(sire) + r"\s*[-x]", re.I)
+    hits = [r for r in roster(d) if pat.search(r[2])]
+    for vid, name, comment in hits:
+        print(f"  {vid}  {name}  {comment}")
+    print(f"{len(hits)} horse(s) by {sire}")
+    if dry_run or not hits:
+        return len(hits)
+    ids = [h[0] for h in hits]
+    # Same JS-driven approach as add(): tick the Delete boxes, then Save.
+    ticked = d.execute_script("""
+        const ids = new Set(arguments[0]); let n = 0;
+        document.querySelectorAll("#updateDeleteTable input[name='delete']").forEach(cb => {
+            if (ids.has(cb.value)) {
+                cb.checked = true;
+                cb.dispatchEvent(new Event('change', {bubbles: true}));
+                n++;
+            }
+        });
+        return n;
+    """, ids)
+    if ticked != len(ids):
+        print(f"ABORT: ticked {ticked} of {len(ids)} boxes")
+        dump(d, "remove_abort")
+        return -1
+    d.execute_script("arguments[0].click();",
+                     d.find_element(By.ID, "horseUpdateSubmit"))
+    time.sleep(2)
+    try:
+        d.switch_to.alert.accept()
+    except Exception:
+        pass
+    time.sleep(4)
+    wait_challenge(d)
+    dump(d, f"remove_done_{sire.replace(' ', '_')}")
+    left = [r for r in roster(d) if pat.search(r[2])]
+    print(f"remaining by {sire}: {len(left)}")
+    return len(left)
+
+
 def main():
     if len(sys.argv) < 2:
         print(__doc__)
@@ -210,6 +271,9 @@ def main():
         elif phase == "verify":
             ok = verify(d, sys.argv[2])
             sys.exit(0 if ok else 2)
+        elif phase == "remove-sire":
+            left = remove_sire(d, sys.argv[2], dry_run="--dry-run" in sys.argv)
+            sys.exit(0 if left == 0 or "--dry-run" in sys.argv else 2)
         elif phase == "dump":
             d.get(sys.argv[2])
             wait_challenge(d)

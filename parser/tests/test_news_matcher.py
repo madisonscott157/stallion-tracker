@@ -152,13 +152,13 @@ class TestSireMentionContext:
 
     def test_subject_pedigree_credit_acceptable(self):
         title = 'Scottish Lassie Effortlessly Returns to Winning Ways'
-        text = f'{title} Scottish Lassie (McKinzie) returned a winner at Belmont'
-        assert acceptable_sire_mention(text, title, self._start(text, 'McKinzie'))
+        text = f'{title} Scottish Lassie (Olympiad) returned a winner at Belmont'
+        assert acceptable_sire_mention(text, title, self._start(text, 'Olympiad'))
 
     def test_sibling_credit_rejected(self):
         title = "Half-Brother to Chancer McPatrick Lays Down the 'Law' on Debut"
-        text = f'{title} a half-brother to MGISW Chancer McPatrick (McKinzie) graduated'
-        assert not acceptable_sire_mention(text, title, self._start(text, 'McKinzie'))
+        text = f'{title} a half-brother to MGISW Chancer McPatrick (Olympiad) graduated'
+        assert not acceptable_sire_mention(text, title, self._start(text, 'Olympiad'))
 
     def test_stud_news_credit_rejected(self):
         title = 'Dornoch Represented By First Foal'
@@ -167,8 +167,8 @@ class TestSireMentionContext:
 
     def test_mares_in_foal_credit_rejected(self):
         title = 'First Mares In Foal For Goal Oriented, Chancer McPatrick'
-        text = f'{title} early books complete for Chancer McPatrick (McKinzie) at Spendthrift'
-        assert not acceptable_sire_mention(text, title, self._start(text, 'McKinzie'))
+        text = f'{title} early books complete for Chancer McPatrick (Olympiad) at Spendthrift'
+        assert not acceptable_sire_mention(text, title, self._start(text, 'Olympiad'))
 
     def test_foal_title_does_not_reject_prose_mention(self):
         # The stallion's own foal news is prose, not a parenthetical credit

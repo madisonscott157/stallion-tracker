@@ -26,7 +26,7 @@ repo (it loads `.env` from the repo root).
 ```bash
 python3 parser/scripts/vs_stable.py login                # establish/refresh session
 python3 parser/scripts/vs_stable.py search "Baeza"       # list candidates
-python3 parser/scripts/vs_stable.py add "Baeza" 2022 "(22 McKinzie - Puca)"
+python3 parser/scripts/vs_stable.py add "Baeza" 2024 "(24 Olympiad - Gale)"
 python3 parser/scripts/vs_stable.py verify "Baeza"       # confirm roster row + comment
 ```
 
@@ -104,7 +104,9 @@ Imperva clearance persist between runs) and page dumps
   Arion-duplicate incident. Of 43 suspected-missing horses, 12 were in
   the stable all along (their emails failed on parser bugs — Final
   Entry / Race Day formats and `&` in track names, fixed the same day);
-  3 Lope de Vegas were added; 28 McKinzies were left out **on purpose**
-  (user decision — not all McKinzies are tracked). Their names live in
-  the session records; regenerate candidates by comparing DB horses
-  against a roster dump if needed.
+  3 Lope de Vegas were added; the rest were left out on purpose (user
+  decision). Regenerate candidates by comparing DB horses against a
+  roster dump if needed.
+- 2026-12-09: McKinzie dropped from the tracker entirely. Its 30 VS
+  horses were deleted with `vs_stable.py remove-sire McKinzie`
+  (roster 2,001 → 1,971).

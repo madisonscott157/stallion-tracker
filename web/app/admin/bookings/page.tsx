@@ -777,7 +777,7 @@ export default function AdminBookingsPage() {
             <textarea
               value={pasteText}
               onChange={e => setPasteText(e.target.value)}
-              placeholder={"Stallion Name\tStud Fee\tRepole Interest\tMares Booked\tSold Since\tFarm\tNotes\nMcKinzie\t$25,000\t2 shares\t85\t12\tGainesway\tFirst crop 2yo"}
+              placeholder={"Stallion Name\tStud Fee\tRepole Interest\tMares Booked\tSold Since\tFarm\tNotes\nOlympiad\t$20,000\t2 shares\t85\t12\tGainesway\tFirst crop 2yo"}
               rows={6}
               className="w-full mt-1 px-3 py-2 text-sm border border-slate-300 rounded-md font-mono focus:outline-none focus:ring-2 focus:ring-slate-400"
             />

@@ -24,7 +24,7 @@ cp .env.example .env
 Required variables:
 - `GMAIL_USER` and `GMAIL_APP_PASSWORD` - For email parsing
 - `SUPABASE_URL` and `SUPABASE_SERVICE_KEY` - Database connection
-- `TRACKED_STALLIONS` - Comma-separated stallion names (e.g., `McKinzie,Olympiad`)
+- `TRACKED_STALLIONS` - Comma-separated stallion names (e.g., `Olympiad,Idol`)
 
 ### 3. Set Up Gmail
 
@@ -36,7 +36,7 @@ Required variables:
 ### 4. Set Up Equibase Virtual Stable
 
 1. Go to https://www.equibase.com/premium/virtualstable.cfm
-2. Add horses with comments format: `(YY Sire - Dam)` e.g., `(23 McKinzie - Seattle Storm)`
+2. Add horses with comments format: `(YY Sire - Dam)` e.g., `(23 Olympiad - Seattle Storm)`
 3. Enable email notifications to your tracking Gmail address
 
 ### 5. Run the Parser
@@ -106,10 +106,10 @@ stallion-tracker/
 ## Comments Format
 
 The parser is flexible with Virtual Stable comments:
-- `(23 McKinzie - Storm Cat)` - 2-digit year, sire, dam
-- `(2023 McKinzie - Storm Cat)` - 4-digit year
-- `(McKinzie x Storm Cat)` - No year, alternate separator
-- `(McKinzie - Storm Cat, by Thunder Gulch)` - With dam sire
+- `(23 Olympiad - Storm Cat)` - 2-digit year, sire, dam
+- `(2023 Olympiad - Storm Cat)` - 4-digit year
+- `(Olympiad x Storm Cat)` - No year, alternate separator
+- `(Olympiad - Storm Cat, by Thunder Gulch)` - With dam sire
 
 ## Deployment
 
@@ -234,7 +234,7 @@ Stallions are managed via the Admin panel (`/admin/stallions`):
 
 After adding a stallion, update `TRACKED_STALLIONS` in `.env`:
 ```bash
-TRACKED_STALLIONS=McKinzie,Olympiad,Idol
+TRACKED_STALLIONS=Olympiad,Idol
 ```
 
 Then reprocess emails to pick up progeny:

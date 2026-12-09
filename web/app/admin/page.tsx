@@ -482,7 +482,7 @@ export default function AdminUsersAndStablesPage() {
                   value={newStallion.name}
                   onChange={e => setNewStallion({ ...newStallion, name: e.target.value })}
                   required
-                  placeholder="McKinzie"
+                  placeholder="Olympiad"
                   className="w-full px-3 py-2 border border-slate-300 rounded-md"
                 />
               </div>

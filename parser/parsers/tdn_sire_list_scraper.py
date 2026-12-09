@@ -432,7 +432,7 @@ def scrape_stallion_rankings(sire_name: str, year: Optional[int] = None,
 if __name__ == "__main__":
     import sys
 
-    sire = sys.argv[1] if len(sys.argv) > 1 else "McKinzie"
+    sire = sys.argv[1] if len(sys.argv) > 1 else "Olympiad"
     year = int(sys.argv[2]) if len(sys.argv) > 2 else 2026
 
     print(f"Scraping sire rankings for {sire} ({year})...")

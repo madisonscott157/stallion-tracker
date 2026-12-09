@@ -299,7 +299,7 @@ export default function AdminStallionsPage() {
           Don&apos;t forget to add stallion names to <code className="bg-amber-100 px-1 rounded">TRACKED_STALLIONS</code> in your <code className="bg-amber-100 px-1 rounded">.env</code> file for the email parser to track them.
         </p>
         <p className="text-xs text-amber-600 mt-2">
-          Current format: <code className="bg-amber-100 px-1 rounded">TRACKED_STALLIONS=mckinzie,olympiad</code>
+          Current format: <code className="bg-amber-100 px-1 rounded">TRACKED_STALLIONS=olympiad,idol</code>
         </p>
       </div>
     </div>

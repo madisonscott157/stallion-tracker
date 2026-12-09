@@ -3,7 +3,7 @@
 Thoroughbred stallion progeny tracker. Aggregates racing entries, results, workouts, sales stats, and sire rankings from Equibase Virtual Stable emails, TDN, and Equineline.
 
 **Live site:** https://stallions.solislitt.com
-**Tracked stallions:** McKinzie, Olympiad, Idol, Life Is Good, Mo Donegal, Twirling Candy, Lope de Vega, Constitution, Good Magic, Hello Youmzain
+**Tracked stallions:** Olympiad, Idol, Life Is Good, Mo Donegal, Twirling Candy, Lope de Vega, Constitution, Good Magic, Hello Youmzain
 
 ## Architecture
 
@@ -181,6 +181,9 @@ name a tracked sire or the parser skips its notifications.
 - Historical years are closed and cannot change — `--current-year-only` skips them so the hourly job makes ~10 requests, not ~35.
 - CLI: `python3 sales_scraper_main.py --rankings-only --current-year-only [--dry-run]`. Always check with `--dry-run` first.
 - `SIRE_LIST_URL_OVERRIDES` holds verbatim URLs for (sire, list_type, year) combos where the default builder returns an empty table. Add an entry when the scrape logs a `WARNING: no row found`.
+
+### Ad-hoc web lookups
+Local Claude Code sessions have the Firecrawl MCP (`mcp__firecrawl__*`, since 2026-11-13) for checking a public page by hand. For example: does a TDN sire-list URL return a table, or what changed on a page the scraper misreads? The production scrapers stay Selenium/`requests` in GitHub Actions and Fly. Don't add Firecrawl to them. The key exists only on the owner's Mac.
 
 ### Environment Variables
 See `.env.example` for full list. Key vars: `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `SUPABASE_URL`, `SUPABASE_SERVICE_KEY`, `SUPABASE_ANON_KEY`, `TRACKED_STALLIONS`.
