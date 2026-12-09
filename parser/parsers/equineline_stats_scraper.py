@@ -151,7 +151,7 @@ def scrape_equineline_stats(stallion_ref: str, ascid: str = "1443262") -> Option
     Scrape stallion statistics from Equineline.
 
     Args:
-        stallion_ref: The StallionRef ID (e.g., "9873708" for McKinzie)
+        stallion_ref: The StallionRef ID from the stallion's equineline_url
         ascid: The ASCID parameter (default works for most)
 
     Returns:

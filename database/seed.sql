@@ -11,17 +11,6 @@ VALUES ('Default', 'default', '#0f172a', '#b45309');
 -- STALLIONS
 -- ============================================
 
--- McKinzie (test stallion - has active runners)
-INSERT INTO stallions (name, yob, sire, dam, dam_sire, stud_farm)
-VALUES (
-    'McKinzie',
-    2015,
-    'Street Sense',
-    'Runway Model',
-    'Petionville',
-    'Gainesway Farm'
-);
-
 -- Olympiad (production stallion - first crop 2yos of 2026)
 INSERT INTO stallions (name, yob, sire, dam, dam_sire, stud_farm)
 VALUES (

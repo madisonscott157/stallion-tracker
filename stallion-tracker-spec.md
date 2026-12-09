@@ -10,7 +10,7 @@ The system should be architected to support multiple stallions and multiple clie
 
 ### Stallion Configuration
 
-**v1 Test Stallion:** McKinzie (has active runners, real data for testing)
+**v1 Test Stallion:** Olympiad (has active runners, real data for testing)
 **Production Stallion:** Olympiad (no runners yet - first crop are 2yos of 2026)
 
 The system is designed so stallions can be easily added/swapped via:
@@ -675,7 +675,7 @@ ALTER TABLE results ADD COLUMN speed_figure INTEGER;      -- if available
 For the parser to work correctly, the Virtual Stable "comments" field must be set up consistently:
 
 **Recommended format:** `{Sire} - {Dam}`
-**Example:** `McKinzie - Don't Blame Me`
+**Example:** `Olympiad - Don't Blame Me`
 
 **With optional notes:** `({Sire} - {Dam}) {Notes}`
 **Example:** `(Ghostzapper - Mexican Hat) LNJ/NK`
@@ -745,7 +745,7 @@ stallion-tracker/
 
 ### Content
 
-The digest is stallion-specific. For v1, it covers the `DEFAULT_STALLION` (McKinzie). In the future, recipients can configure which stallions they want in their digest.
+The digest is stallion-specific. For v1, it covers the `DEFAULT_STALLION` (Olympiad). In the future, recipients can configure which stallions they want in their digest.
 
 1. **Header** - Date, "{Stallion Name} Progeny Report"
 
@@ -785,7 +785,7 @@ The digest follows the same design principles as the dashboard: clean, professio
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                                                             │
-│  MCKINZIE PROGENY REPORT                                   │
+│  OLYMPIAD PROGENY REPORT                                   │
 │  January 24, 2026                                           │
 │                                                             │
 ├─────────────────────────────────────────────────────────────┤
@@ -840,9 +840,9 @@ The digest follows the same design principles as the dashboard: clean, professio
 ### Stallion Selector
 
 All dashboard views include a stallion selector (dropdown or tabs) at the top:
-- For v1 with single stallion: Shows "McKinzie" as static header
+- For v1 with single stallion: Shows "Olympiad" as static header
 - For multi-stallion: Dropdown to switch between tracked stallions
-- URL structure supports direct linking: `/entries?stallion=mckinzie`, `/entries?stallion=olympiad`
+- URL structure supports direct linking: `/entries?stallion=olympiad`, `/entries?stallion=olympiad`
 
 ### Home / Dashboard (`/`)
 
@@ -1052,7 +1052,7 @@ p + p { margin-top: var(--space-4); }        /* 16px between paragraphs */
 ┌─────────────────────────────────────────────┐
 │                                             │
 │  McKellen                            4/1    │  ← Horse name + ML prominent
-│  c, 3 · by McKinzie                         │  ← Subtle metadata
+│  c, 3 · by Olympiad                         │  ← Subtle metadata
 │                                             │
 │  ─────────────────────────────────────────  │
 │                                             │
@@ -1145,11 +1145,11 @@ DIGEST_RECIPIENTS=person1@example.com,person2@example.com
 # Stallion tracking configuration
 # Comma-separated list of stallion names to track
 # Parser will only process emails for horses by these sires
-TRACKED_STALLIONS=McKinzie
-# Later: TRACKED_STALLIONS=McKinzie,Olympiad,Gun Runner
+TRACKED_STALLIONS=Olympiad
+# Later: TRACKED_STALLIONS=Olympiad,Idol,Gun Runner
 
 # Default stallion for digest/dashboard (when viewing without filter)
-DEFAULT_STALLION=McKinzie
+DEFAULT_STALLION=Olympiad
 
 # App
 NEXT_PUBLIC_APP_URL=https://stallion-tracker.vercel.app
@@ -1196,8 +1196,8 @@ SUPABASE_ANON_KEY=eyJxxxx...
 SUPABASE_SERVICE_KEY=eyJxxxx...
 RESEND_API_KEY=re_xxxx
 DIGEST_RECIPIENTS=your-email@example.com
-TRACKED_STALLIONS=McKinzie
-DEFAULT_STALLION=McKinzie
+TRACKED_STALLIONS=Olympiad
+DEFAULT_STALLION=Olympiad
 ```
 
 **Testing workflow:**
@@ -1266,7 +1266,7 @@ DEFAULT_STALLION=McKinzie
 
 ### Phase 5: Local Testing & Polish (Day 6)
 20. Run full system locally end-to-end
-21. Test with real McKinzie email data
+21. Test with real Olympiad email data
 22. Polish dashboard UI
 23. Verify digest email formatting
 
@@ -1315,7 +1315,7 @@ CREATE TABLE sire_rankings (
 ```
 
 **Display features:**
-- "McKinzie is currently #47 on the General Sire List (↑3 from last week)"
+- "Olympiad is currently #47 on the General Sire List (↑3 from last week)"
 - Sparkline showing rank trend over time
 - Comparison widget: "vs. peers at $20k stud fee"
 - Alert when stallion enters/exits Top 50, Top 25, etc.
@@ -1572,14 +1572,14 @@ def generate_daily_digest(stallion: str):
 
 **Required comment format:** `{Sire} - {Dam} - {YOB}`
 ```
-McKinzie - Don't Blame Me - 22
+Olympiad - Don't Blame Me - 22
 Olympiad - Seattle Shimmer - 24
 Gun Runner - Midnight Lucky - 23
 ```
 
 **With optional notes:** `{Sire} - {Dam} - {YOB} | {Notes}`
 ```
-McKinzie - Don't Blame Me - 22 | LNJ
+Olympiad - Don't Blame Me - 22 | LNJ
 Olympiad - Seattle Shimmer - 24 | Grandview/NK
 ```
 
@@ -1590,8 +1590,8 @@ The parser extracts:
 4. **Notes** (optional) → can be used for owner/partnership tracking later
 
 **Multi-stallion example:**
-If `TRACKED_STALLIONS=McKinzie,Olympiad`, the parser will:
-- Process emails where sire = "McKinzie" or "Olympiad"
+If `TRACKED_STALLIONS=Olympiad,Idol`, the parser will:
+- Process emails where sire = "Olympiad" or "Olympiad"
 - Ignore emails for other sires (e.g., Ghostzapper)
 - Route each horse to the correct `stallion_id` in the database
 
@@ -1747,22 +1747,22 @@ This can be used to validate/cross-reference with email data.
 
 ## Testing Strategy
 
-### Phase 1 Testing (McKinzie)
+### Phase 1 Testing (Olympiad)
 
-McKinzie is an active sire with runners, making him ideal for testing:
-- Set up Equibase Virtual Stable for McKinzie progeny → Gmail inbox
+Olympiad is an active sire with runners, making him ideal for testing:
+- Set up Equibase Virtual Stable for Olympiad progeny → Gmail inbox
 - Parser will have real data within 24-48 hours
 - Verify entry parsing, result parsing, digest generation
 - Confirm all edge cases (scratches, also-eligibles, MTO entries, etc.)
 
 ### Transition to Production (Olympiad)
 
-Once McKinzie testing confirms the system works:
+Once Olympiad testing confirms the system works:
 1. Add "Olympiad" to `TRACKED_STALLIONS` environment variable
 2. Set up Equibase Virtual Stable for Olympiad progeny (when available)
 3. Add Olympiad to `stallions` table
 4. Update `DEFAULT_STALLION` to Olympiad for client-facing digest/dashboard
-5. Optionally keep McKinzie running for continued testing/comparison
+5. Optionally keep Olympiad running for continued testing/comparison
 
 ---
 

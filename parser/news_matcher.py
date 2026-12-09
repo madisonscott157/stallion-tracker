@@ -196,7 +196,7 @@ def acceptable_sire_mention(text: str, title: str, start: int) -> bool:
     pedigree credit that is a generation removed from the sire's news:
     the credited horse is referenced as a sibling, or the headline is
     about that horse's own stud career. Prose mentions ("by Good Magic",
-    "McKinzie's filly") are always acceptable."""
+    "Olympiad's filly") are always acceptable."""
     i = start - 1
     while i >= 0 and text[i] == ' ':
         i -= 1

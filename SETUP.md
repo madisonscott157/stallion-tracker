@@ -230,7 +230,7 @@ SUPABASE_SERVICE_KEY=eyJ...  # Service role key
 # read the stallions table directly, so they auto-discover new
 # stallions on next run; this env var only needs to stay in sync for
 # the email-driven side.
-TRACKED_STALLIONS=McKinzie,Olympiad,Idol,Life Is Good,Mo Donegal,Twirling Candy,Lope de Vega,Constitution,Good Magic,Hello Youmzain
+TRACKED_STALLIONS=Olympiad,Idol,Life Is Good,Mo Donegal,Twirling Candy,Lope de Vega,Constitution,Good Magic,Hello Youmzain
 
 # The Racing API (UK/IRE results poller, free tier)
 RACING_API_USERNAME=...

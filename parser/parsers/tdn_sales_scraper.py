@@ -311,7 +311,7 @@ if __name__ == "__main__":
         print("Please install Selenium: pip install selenium webdriver-manager")
         sys.exit(1)
 
-    sire = sys.argv[1] if len(sys.argv) > 1 else "McKinzie"
+    sire = sys.argv[1] if len(sys.argv) > 1 else "Olympiad"
     year = int(sys.argv[2]) if len(sys.argv) > 2 else 2025
 
     print(f"Scraping sales data for {sire} ({year})...")

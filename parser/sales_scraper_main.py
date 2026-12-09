@@ -35,7 +35,6 @@ load_dotenv()
 # Established stallions (not in this map) get the 'general' Leading Sires list.
 # crop_number = current_year - first_crop_year + 1
 STALLION_FIRST_CROP_YEAR = {
-    'mckinzie': 2024,         # 2024=freshman, 2025=2nd, 2026=3rd
     'olympiad': 2026,         # first foals 2024, first runners 2026
     'idol': 2026,             # stood 2023 → first foals 2024 → freshman 2026
     'life is good': 2026,

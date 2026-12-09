@@ -119,7 +119,7 @@ Administrators can:
 - Add new stallions and link them to stables from the Users & Stables admin page
 - Manage stallion details (stud fee, scraping URLs) from the Stallions admin page
 - **Important:** When adding a new stallion, update `TRACKED_STALLIONS` on **Fly.io** (parser), **Vercel** (web), and local `.env` files
-  - Fly.io: `flyctl secrets set "TRACKED_STALLIONS=McKinzie,Olympiad,Idol,Life Is Good,Mo Donegal,Twirling Candy,Lope de Vega,Constitution,Good Magic,Hello Youmzain"`
+  - Fly.io: `flyctl secrets set "TRACKED_STALLIONS=Olympiad,Idol,Life Is Good,Mo Donegal,Twirling Candy,Lope de Vega,Constitution,Good Magic,Hello Youmzain"`
   - Vercel: `vercel env add TRACKED_STALLIONS production`
   - Local: Update `.env` and `web/.env.local`
 - Manage which horses appear in each stable�s dashboard
